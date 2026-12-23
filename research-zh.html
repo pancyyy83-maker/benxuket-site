@@ -1,16 +1,28 @@
-<!DOCTYPE html>
-<html lang="zh-Hans"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wilson 传递算子谱隙的误差界 · Benxu Ket</title><meta name="description" content="两次精确计算的结果相差甚远。探索截断对格点谱隙的影响与存储开销。">
-<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon.png">
+<!doctype html>
+<html lang="zh-Hans" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小数点后几位可信？ · Wilson 谱隙研究 · 本序矢量</title>
+<meta name="description" content="本序矢量的研究笔记。两次高精度计算在同一格点上相差超过 0.02579。查看截断误差分析、内存估算与可复算的 17 组结果。">
+<meta name="theme-color" content="#070c10">
+<link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+<link rel="apple-touch-icon" href="assets/emblem.png">
 <link rel="canonical" href="https://benxuket.com/research-zh.html">
 <link rel="alternate" hreflang="en" href="https://benxuket.com/research.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://benxuket.com/research-zh.html">
 <link rel="alternate" hreflang="x-default" href="https://benxuket.com/research.html">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://benxuket.com/research-zh.html">
-<script type="application/ld+json">
-{
+<meta property="og:site_name" content="本序矢量 Benxu Ket">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="小数点后几位可信？ · Wilson 谱隙研究 · 本序矢量">
+<meta property="og:description" content="本序矢量的研究笔记。两次高精度计算在同一格点上相差超过 0.02579。查看截断误差分析、内存估算与可复算的 17 组结果。">
+<meta property="og:image" content="https://benxuket.com/assets/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -18,7 +30,7 @@
       "@id": "https://benxuket.com/research-zh.html#webpage",
       "url": "https://benxuket.com/research-zh.html",
       "inLanguage": "zh-Hans",
-      "name": "Wilson 传递算子谱隙的误差界 · Benxu Ket",
+      "name": "小数点后几位可信？ · Wilson 谱隙研究 · 本序矢量",
       "isPartOf": {
         "@id": "https://benxuket.com/#website"
       },
@@ -30,67 +42,80 @@
         "@id": "https://doi.org/10.5281/zenodo.25570758",
         "name": "Wilson gap verifier",
         "version": "1.0.0",
-        "author": { "@type": "Person", "givenName": "Chenyang", "familyName": "Pan" },
+        "author": {
+          "@type": "Person",
+          "givenName": "Chenyang",
+          "familyName": "Pan"
+        },
         "codeRepository": "https://github.com/pancyyy83-maker/wilson-gap-verifier",
         "programmingLanguage": "Python"
-      }
+      },
+      "description": "本序矢量的研究笔记。两次高精度计算在同一格点上相差超过 0.02579。查看截断误差分析、内存估算与可复算的 17 组结果。"
     }
   ]
-}
-</script>
-<meta property="og:title" content="Wilson 传递算子谱隙的误差界 · Benxu Ket"><meta property="og:type" content="website"><meta property="og:site_name" content="Benxu Ket"><meta property="og:description" content="两次精确计算的结果相差甚远。探索截断对格点谱隙的影响与存储开销。"><meta property="og:image" content="https://benxuket.com/assets/share.png">
-<meta name="twitter:card" content="summary_large_image"><link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/data.js" defer></script><script src="assets/site.js" defer></script>
-</head><body class="page-research"><a class="skip" href="#content">跳到正文</a>
-<header><div class="wrap navrow"><a class="wordmark" href="index-zh.html" aria-label="本序矢量首页"><img src="assets/mark.svg" width="37" height="37" alt=""><span>Benxu Ket</span></a>
-<nav id="nav" aria-label="主导航"><a href="index-zh.html#explorer">数据探索</a><a aria-current="page" href="research-zh.html">研究笔记</a><a href="index-zh.html#about">关于我们</a></nav>
-<div class="utilities"><a class="language" id="language" href="research.html" lang="en"><svg class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a><a class="contact-trigger btn btn-dark" href="mailto:postmaster@benxuket.com">联系我们</a>
-<button type="button" id="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div></header>
-<main id="content"><article class="note narrow"><div class="kicker">计算物理 · 研究笔记</div>
-<h1>两个精确的结果，<br>为什么有偏差？</h1>
-<p class="deck">改变格点模拟中的保留状态数量后，结果的变化远超数值计算本身的不确定性。我们究竟能相信多少位数字？</p>
-<div class="byline">本序矢量 &nbsp; · &nbsp; 2026 年 12 月 23 日 &nbsp; · &nbsp; 未经同行评审的研究原型</div>
-<h2>研究问题</h2>
-<p>即使格点很小，也可能存在无穷多个状态。为了让计算机能处理，我们只保留其中一部分。计算机可以将缩小后的问题求得非常精确。再考虑舍弃的状态，结果会变多少？</p>
-<p>我们研究二维空间中有限开放方格上的纯 SU(2) 规范场。以格点为单位，谱隙是最低两个能级之差，可由 Wilson 传递算子的两个最大特征值求得。</p>
-<div class="formula">Δ = log(λ₀ / λ₁)</div>
-<h2>两次计算揭示了什么</h2>
-<p>在 β＝2 的 3×3 方格上，保留 273 个状态得到截断谱隙约 3.67550，保留 977 个则约为 3.64971。对于各自的截断算子，数值区间宽度都小于 4×10⁻¹³。</p>
-<div class="feature-art"><svg class="disagreement" viewBox="0 0 550 340" fill="none" aria-hidden="true"><g stroke="#b8d0ff" opacity=".4"><path d="M60 54V286" stroke-dasharray="2 4"/><path d="M86 54V286" stroke-dasharray="2 4"/><path d="M112 54V286" stroke-dasharray="2 4"/><path d="M138 54V286" stroke-dasharray="2 4"/><path d="M164 54V286" stroke-dasharray="2 4"/><path d="M190 54V286" stroke-dasharray="2 4"/><path d="M216 54V286" stroke-dasharray="2 4"/><path d="M242 54V286" stroke-dasharray="2 4"/><path d="M268 54V286" stroke-dasharray="2 4"/><path d="M294 54V286" stroke-dasharray="2 4"/><path d="M320 54V286" stroke-dasharray="2 4"/><path d="M346 54V286" stroke-dasharray="2 4"/><path d="M372 54V286" stroke-dasharray="2 4"/><path d="M398 54V286" stroke-dasharray="2 4"/><path d="M424 54V286" stroke-dasharray="2 4"/><path d="M450 54V286" stroke-dasharray="2 4"/><path d="M476 54V286" stroke-dasharray="2 4"/></g><g stroke="#83a4fa"><path d="M64 155H478M64 245H478"/></g><g stroke="#cae2ff" stroke-width="2"><path d="M136 236v18M405 146v18"/></g><g stroke="white"><path d="M405 78V155M136 177V245" stroke-dasharray="4 5"/></g><g transform="translate(405 155)"><circle r="20" fill="#8dc1ff" opacity=".3"/><circle r="6" fill="#fff"/><text text-anchor="middle" fill="#fff" font-size="21" y="-55">3.67550</text><text y="-32" font-size="15" fill="#dceaff" text-anchor="middle">273 个状态</text></g><g transform="translate(136 245)"><circle r="20" fill="#8dc1ff" opacity=".3"/><circle r="6" fill="#fff"/><text text-anchor="middle" fill="#fff" font-size="21" y="-55">3.64971</text><text y="-32" font-size="15" fill="#dceaff" text-anchor="middle">977 个状态</text></g><path d="M146 195H395M394 189v12M147 189v12" stroke="#fff" opacity=".8"/><text fill="#fff" x="270" y="181" font-size="19" text-anchor="middle">Δ &gt; 0.02579</text></svg></div>
-<p>对于同一个完整谱隙，两个截断值中至少一个与它的距离不小于两者间距的一半。因此至少一个误差超过 0.012895。仅凭这两次计算，我们还无法判断哪个近似更接近真实值。</p>
-<h2>估计遗漏状态的贡献</h2>
-<p>原型首先用全局范数控制全部遗漏状态，再计算空间权重的二阶矩，估计候选特征向量与遗漏状态的耦合强度。若满足分离条件，就利用舒尔补获得更紧的上界。核验器对区间端点向外舍入。</p>
-<p>在 β＝2 的 2×3 方格上，同样保留 1,718 个状态，两种方法分别给出约 0.03394 和 0.0004901 的区间宽度。后者缩小到原来的约 1/69。在 β＝2 的 3×3 方格上，即使保留 3,868 个状态，仍只能将完整谱隙限定在 0.20835 到 3.64576 之间。</p>
-<h2>保留更多状态的代价</h2>
-<p>降低截断门槛就会保留更多状态。以下工具使用 β＝2 的 3×3 方格的基底计数。若有 N 个状态，一张完整的双精度矩阵需 8N² 字节。估计不含其他内存开销，也不预测最终精度。</p>
-<section class="costbox"><div class="select-row"><label for="budget">截断门槛</label><div class="picker"><select id="budget"><option value="1e-4">10⁻⁴</option><option value="1e-5">10⁻⁵</option><option value="1e-6">10⁻⁶</option><option value="1e-7">10⁻⁷</option><option selected value="1e-8">10⁻⁸</option><option value="1e-9">10⁻⁹</option><option value="1e-10">10⁻¹⁰</option></select><svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
-<div class="costs" aria-live="polite"><div><span>保留状态数</span><strong id="count">40,983</strong></div><div><span>一张稠密矩阵</span><strong id="memory">12.514 GiB</strong></div></div>
-<a href="assets/basis-sizes.csv" class="inline-link" download="Benxu-Ket-basis-counts.csv"><svg class="icon i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M6 2h8l5 5v15H5V2Zm7 0v6h6M8 12h8M8 16h8"/></svg>下载基底计数（CSV）</a></section>
-<h2>尚待解决的问题</h2>
-<p>下一步目标是在上述 3×3 方格上，将完整谱隙区间宽度控制在 0.001 以内，且求解和核验两个阶段的峰值内存各不超过 8 GiB。我们正在探索按局部电通量分组的误差界和无矩阵求解器能否达到目标。</p>
-<p>我们复算了 17 个开发算例，并运行了 13 项自动测试。15 组给出正谱隙区间，其中两组宽于目标，另有两组未得到有效正下界。各算例并非独立样本，推导仍需独立审查。结果仅适用于有限方格，不能据此证明连续杨–米尔斯质量间隙。</p>
-<h2 id="reproduce">复核这 17 组计算</h2>
-<p>下载并解压后，在包含 README.md 的目录运行 <code>python -I -B verify.py --quick</code>，可先核对 4 个小算例。去掉 <code>--quick</code> 即可重算全部 17 组。需要 Python 3.11 或更高版本，只用标准库。</p>
-<p>在 GitHub 上查看<a href="https://github.com/pancyyy83-maker/wilson-gap-verifier">复核代码与测试</a>或<a href="https://github.com/pancyyy83-maker/wilson-gap-verifier/releases/tag/v1.0.0">版本说明</a>。引用这 17 组计算时，请使用归档版本的 DOI。</p>
-<p lang="en">Pan, C. (2026). <cite>Wilson gap verifier</cite> (Version 1.0.0) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25570758">10.5281/zenodo.25570758</a></p>
-<p><a class="inline-link" href="assets/Wilson-Gap-Verifier-v1.0.0.zip" download>下载 Wilson 谱隙复核包 v1.0.0（ZIP）</a></p>
-<p>代码及测试采用 <a href="https://opensource.org/license/mit">MIT 许可</a>，数据和文档采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。包内附有引用信息和校验清单。</p>
-<div class="actions"><a class="btn btn-primary" href="index-zh.html#explorer">探索算例</a><a class="contact-trigger btn btn-plain" href="mailto:postmaster@benxuket.com">咨询研究方法</a></div>
-<div class="further"><h3>延伸阅读</h3><p>关于 Wilson 传递矩阵，参见 <a href="https://doi.org/10.1007/BF01614090">Lüscher (1977)</a>。量子模拟中关于截断误差控制的研究，参见 <a href="https://arxiv.org/abs/2110.06942">Tong et al. (2022)</a>。</p></div></article></main>
-<footer><div class="wrap">
-<div class="foot-main"><div><a class="wordmark" href="index-zh.html" aria-label="本序矢量首页"><img src="assets/mark.svg" width="37" height="37" alt=""><span>Benxu Ket</span></a><p>科学计算与数值验证</p></div>
-<div class="foot-links"><a href="index-zh.html#explorer">数据探索</a><a href="research-zh.html">研究笔记</a><a href="founder-zh.html">创始人</a></div>
-<a class="email" href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a></div>
-<div class="foot-meta"><span>© 2026 Benxu Ket &nbsp; 本序矢量</span><span>科学计算</span></div></div></footer>
-<dialog id="contact" aria-labelledby="contact-title">
-<div class="dialog-inner"><button type="button" class="close" data-close aria-label="关闭"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
-<img src="assets/mark.svg" width="43" height="43" alt="">
-<h2 id="contact-title">联系我们</h2>
-<p>如需了解软件、验证方法或洽谈研究合作，请联系本序矢量创始人 Pan Chenyang。</p>
-<div class="emailbox"><a class="email" href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a>
-<button type="button" id="copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5v-.5A1.5 1.5 0 0 0 14.5 3h-10A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
-<p class="feedback" role="status" id="feedback"></p>
-<a class="btn btn-primary" href="mailto:postmaster@benxuket.com"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4.25" width="20" height="15.5" rx="3"/><path d="m3 6 7 5.5q2 1.5 4 0L21 6"/></svg>写邮件</a></div>
-</dialog>
-</body></html>
+}</script>
+<link rel="preload" href="assets/lattice.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/edition.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/edition.js" defer></script>
+</head>
+<body class="page-research" id="top">
+<a class="skip" href="#content">跳到正文</a>
+<header class="mast"><div class="wide mast-in">
+<a class="brand" href="index-zh.html" aria-label="本序矢量首页"><img src="assets/mark.svg" alt="" width="35" height="35"><span>本序矢量</span></a>
+<nav id="nav" aria-label="主导航"><a href="research-zh.html" aria-current="page">研究笔记</a>
+<a href="index-zh.html#explorer">数据探索</a>
+<a href="index-zh.html#about">关于我们</a>
+<a class="only-small" href="founder-zh.html">创始人</a><a class="only-small contact-trigger" href="mailto:postmaster@benxuket.com">联系我<svg class="glyph g-out" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></nav>
+<div class="tools">
+<a class="lang" id="language" href="research.html" lang="en" hreflang="en"><svg class="glyph g-globe" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>EN</a>
+<a class="outline contact-trigger" href="mailto:postmaster@benxuket.com">联系我<svg class="glyph g-out" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="菜单"><svg class="glyph g-menu" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="glyph g-close" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+</div></div></header>
+<main id="content">
+<div class="subhero"><div class="artwork" aria-hidden="true"><img class="sculpture v1 current" src="assets/lattice.webp" alt="" width="1774" height="887" fetchpriority="high"><div class="veil"></div></div><div class="wrap"><div class="kicker">研究笔记  /  格点物理</div><h1>小数点后，<br><em>几位可信？</em></h1><p class="lead">在有限 SU(2) 格点上，研究 Wilson 传递算子的谱隙与截断带来的不确定性。</p><div class="byline"><a href="founder-zh.html" class="by">Pan Chenyang<svg class="glyph g-out" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a><span>2026 年 12 月 23 日</span><span>未经同行评审</span></div></div></div><div class="paper"><div class="wrap reader"><aside class="toc"><div class="caption">笔记目录</div><nav aria-label="章节"><a href="#question">研究问题</a><a href="#difference">截断偏差</a><a href="#bounds">误差界</a><a href="#cost">内存开销</a><a href="#open">开放问题</a><a href="#reproduce">复核方法</a></nav></aside>
+   <article><section id="question"><h2>研究问题</h2><p>即使格点很小，也可能存在无穷多个状态。为了让计算机能处理，我们只保留其中一部分。计算机可以将缩小后的问题求得非常精确。再考虑舍弃的状态，结果会变多少？</p><p>我们研究二维空间中有限开放方格上的纯 SU(2) 规范场。以格点为单位，谱隙是最低两个能级之差，可由 Wilson 传递算子的两个最大特征值求得。</p><div class="equation" aria-label="谱隙等于两个特征值之比的自然对数">Δ = log (λ₀ / λ₁)</div></section>
+<section id="difference"><h2>两次计算揭示了什么</h2><p>在 β＝2 的 3×3 方格上，保留 273 个状态得到截断谱隙约 3.67550，保留 977 个则约为 3.64971。对于各自的截断算子，数值区间宽度都小于 4×10⁻¹³。</p><figure class="distance" aria-label="两种基底大小下的截断谱隙估计">
+    <div class="figure-top caption"><span>SU(2) &nbsp; / &nbsp; 3 × 3 &nbsp; / &nbsp; β = 2</span><span>截断谱隙</span></div>
+    <div class="gauge">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="pin p0" style="--x:88.75918404345984%"><div class="ink"><small>273 个状态</small><b>3.67550</b></div><i></i></div><div class="pin p1" style="--x:24.27338380502464%"><div class="ink"><small>977 个状态</small><b>3.64971</b></div><i></i></div>
+      <div class="scale"><span>3.64</span><span>3.65</span><span>3.66</span><span>3.67</span><span>3.68</span></div>
+    </div>
+    <figcaption><span>两次结果相差</span><strong>&gt; 0.02579</strong></figcaption>
+  </figure><p>对于同一个完整谱隙，两个截断值中至少一个与它的距离不小于两者间距的一半。因此至少一个误差超过 0.012895。仅凭这两次计算，我们还无法判断哪个近似更接近真实值。</p></section>
+<section id="bounds"><h2>估计遗漏状态的贡献</h2><p>原型首先用全局范数控制全部遗漏状态，再计算空间权重的二阶矩，估计候选特征向量与遗漏状态的耦合强度。若满足分离条件，就利用舒尔补获得更紧的上界。核验器对区间端点向外舍入。</p><p>在 β＝2 的 2×3 方格上，同样保留 1,718 个状态，两种方法分别给出约 0.03394 和 0.0004901 的区间宽度。后者缩小到原来的约 1/69。在 β＝2 的 3×3 方格上，即使保留 3,868 个状态，仍只能将完整谱隙限定在 0.20835 到 3.64576 之间。</p><a href="index-zh.html#explorer" class="text-link">对照两种估计<svg class="glyph g-right" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></section>
+<section id="cost"><h2>保留更多状态的代价</h2><p>降低截断门槛就会保留更多状态。以下工具使用 β＝2 的 3×3 方格的基底计数。若有 N 个状态，一张完整的双精度矩阵需 8N² 字节。估计不含其他内存开销，也不预测最终精度。</p><div class="costbox">
+ <div class="cost-head"><div class="choice"><label for="budget">截断门槛</label><div class="picker"><select id="budget"><option value="1e-4" >10⁻⁴</option><option value="1e-5" >10⁻⁵</option><option value="1e-6" >10⁻⁶</option><option value="1e-7" >10⁻⁷</option><option value="1e-8" selected>10⁻⁸</option><option value="1e-9" >10⁻⁹</option><option value="1e-10" >10⁻¹⁰</option></select><svg class="glyph g-downchev" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><span class="caption">3 × 3 &nbsp; / &nbsp; β = 2</span></div>
+ <div class="cost-readout" aria-live="polite"><div><small>保留状态数</small><b id="count">40,983</b></div><div><small>一张稠密矩阵</small><b id="memory">12.514 GiB</b></div></div>
+ <div class="cost-chart"><div class="limit"><span>8 GiB</span></div><button type="button" data-delta="1e-4" aria-label="截断门槛 10⁻⁴" aria-pressed="false"><i style="height:10.635934445057428%"></i><span>10⁻⁴</span></button><button type="button" data-delta="1e-5" aria-label="截断门槛 10⁻⁵" aria-pressed="false"><i style="height:26.45684635014363%"></i><span>10⁻⁵</span></button><button type="button" data-delta="1e-6" aria-label="截断门槛 10⁻⁶" aria-pressed="false"><i style="height:43.53090068420623%"></i><span>10⁻⁶</span></button><button type="button" data-delta="1e-7" aria-label="截断门槛 10⁻⁷" aria-pressed="false"><i style="height:60.32665392366498%"></i><span>10⁻⁷</span></button><button type="button" data-delta="1e-8" aria-label="截断门槛 10⁻⁸" aria-pressed="true"><i style="height:72.81996584547508%"></i><span>10⁻⁸</span></button><button type="button" data-delta="1e-9" aria-label="截断门槛 10⁻⁹" aria-pressed="false"><i style="height:86.3420139317966%"></i><span>10⁻⁹</span></button><button type="button" data-delta="1e-10" aria-label="截断门槛 10⁻¹⁰" aria-pressed="false"><i style="height:97.89755991883008%"></i><span>10⁻¹⁰</span></button></div>
+ <div class="cost-bottom"><small>存储量 · 对数刻度</small><a href="assets/basis-sizes.csv" download class="text-link">基底计数（CSV）<svg class="glyph g-download" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg></a></div></div></section>
+<section id="open"><h2>尚待解决的问题</h2><p>下一步目标是在上述 3×3 方格上，将完整谱隙区间宽度控制在 0.001 以内，且求解和核验两个阶段的峰值内存各不超过 8 GiB。我们正在探索按局部电通量分组的误差界和无矩阵求解器能否达到目标。</p><p>我们复算了 17 个开发算例，并运行了 13 项自动测试。15 组给出正谱隙区间，其中两组宽于目标，另有两组未得到有效正下界。各算例并非独立样本，推导仍需独立审查。结果仅适用于有限方格，不能据此证明连续杨–米尔斯质量间隙。</p></section>
+<section id="reproduce"><h2>复核这 17 组计算</h2><p>下载并解压归档，在 README.md 所在目录依次运行下面的命令。只需要 Python 3.11 或更高版本，无需安装其他依赖。</p>
+    <div class="actions"><a href="assets/Wilson-Gap-Verifier-v1.0.0.zip" download class="action">下载复核包 v1.0.0<svg class="glyph g-download" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg></a><a href="https://github.com/pancyyy83-maker/wilson-gap-verifier" class="quiet">GitHub<svg class="glyph g-out" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></div>
+    <div class="codebox"><pre id="commands">python -I -B integrity.py
+python -I -B verify.py --quick
+python -I -B tests/checks.py</pre><button class="copy" type="button" data-copy="commands" aria-label="复制命令" title="复制命令"><svg class="glyph g-copy" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></svg><svg class="glyph g-check" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+    <p>三个命令依次核对文件清单、复算 4 个小算例并运行 13 项测试。用 <code>python -I -B verify.py</code> 复算全部 17 组。复核包使用预存的数值证据，未包含生成这些证据的搜索程序。</p>
+    <h3>引用与许可</h3>
+    <div class="cite"><span id="citation">Pan, C. (2026). <cite>Wilson gap verifier</cite> (Version 1.0.0) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25570758">https://doi.org/10.5281/zenodo.25570758</a></span><button class="copy" type="button" data-copy="citation" aria-label="复制引用" title="复制引用"><svg class="glyph g-copy" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></svg><svg class="glyph g-check" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div><p>代码及测试采用 <a href="https://opensource.org/license/mit">MIT 许可</a>，数据和文档采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。包内附有引用信息和校验清单。</p>
+    <a href="https://github.com/pancyyy83-maker/wilson-gap-verifier/releases/tag/v1.0.0" class="text-link">发布说明<svg class="glyph g-out" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+    <div class="further"><h3>延伸阅读</h3><p>关于 Wilson 传递矩阵，参见 <a href="https://doi.org/10.1007/BF01614090">Lüscher (1977)</a>。量子模拟中关于截断误差控制的研究，参见 <a href="https://arxiv.org/abs/2110.06942">Tong et al. (2022)</a>。</p></div></section></article></div></div>
+</main>
+<footer><div class="wide"><div class="footer-top"><a class="brand" href="index-zh.html" aria-label="本序矢量首页"><img src="assets/mark.svg" alt="" width="35" height="35"><span>本序矢量</span></a>
+  <nav aria-label="页脚导航"><a href="research-zh.html" aria-current="page">研究笔记</a>
+<a href="index-zh.html#explorer">数据探索</a>
+<a href="index-zh.html#about">关于我们</a><a href="founder-zh.html">创始人</a></nav>
+  <a class="circle backtop" href="#top" aria-label="回到顶部"><svg class="glyph g-up" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-6 6 6-6 6 6"/></svg></a></div>
+  <div class="footer-base"><span>© 2026 Benxu Ket &nbsp; · &nbsp; 本序矢量</span>
+  <a href="https://github.com/pancyyy83-maker/wilson-gap-verifier">GitHub <svg class="glyph g-out" width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a><a href="https://doi.org/10.5281/zenodo.25570758">Zenodo <svg class="glyph g-out" width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+  <a href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a></div>
+</div></footer>
+<dialog id="contact" aria-labelledby="ct-title">
+<div class="paper notelet"><button type="button" class="circle close" data-dismiss aria-label="关闭"><svg class="glyph g-close" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<div class="caption">Benxu Ket</div><h2 id="ct-title">联系本序矢量</h2>
+<p>有关计算方法、开源软件或研究合作，欢迎直接联系 Pan Chenyang。</p>
+<div class="email-line"><a id="email" href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a><button class="copy" type="button" data-copy="email" aria-label="复制邮箱地址" title="复制邮箱地址"><svg class="glyph g-copy" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></svg><svg class="glyph g-check" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+<a class="action" href="mailto:postmaster@benxuket.com">撰写邮件<svg class="glyph g-out" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a><span class="dialog-status" role="status"></span></div></dialog>
+<div class="toast" role="status"></div></body></html>

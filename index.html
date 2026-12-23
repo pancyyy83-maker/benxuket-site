@@ -1,16 +1,28 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Benxu Ket · Scientific computing and verification</title><meta name="description" content="Explore how Benxu Ket measures uncertainty in lattice simulations. Compare 17 recorded calculations and inspect the numerical methods.">
-<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon.png">
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benxu Ket — Scientific computing &amp; numerical verification</title>
+<meta name="description" content="Benxu Ket develops open-source tools to check errors in lattice gauge theory. Explore 17 calculations, compare spectral gap bounds and reproduce the results.">
+<meta name="theme-color" content="#070c10">
+<link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+<link rel="apple-touch-icon" href="assets/emblem.png">
 <link rel="canonical" href="https://benxuket.com/">
 <link rel="alternate" hreflang="en" href="https://benxuket.com/">
 <link rel="alternate" hreflang="zh-Hans" href="https://benxuket.com/index-zh.html">
 <link rel="alternate" hreflang="x-default" href="https://benxuket.com/">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://benxuket.com/">
-<script type="application/ld+json">
-{
+<meta property="og:site_name" content="Benxu Ket">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Benxu Ket — Scientific computing &amp; numerical verification">
+<meta property="og:description" content="Benxu Ket develops open-source tools to check errors in lattice gauge theory. Explore 17 calculations, compare spectral gap bounds and reproduce the results.">
+<meta property="og:image" content="https://benxuket.com/assets/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -19,7 +31,7 @@
       "name": "Benxu Ket",
       "alternateName": "本序矢量",
       "url": "https://benxuket.com/",
-      "logo": "https://benxuket.com/assets/icon.png",
+      "logo": "https://benxuket.com/assets/emblem.png",
       "email": "postmaster@benxuket.com",
       "founder": {
         "@type": "Person",
@@ -48,90 +60,129 @@
       "@id": "https://benxuket.com/#webpage",
       "url": "https://benxuket.com/",
       "inLanguage": "en",
-      "name": "Benxu Ket · Scientific computing and verification",
+      "name": "Benxu Ket — Scientific computing & numerical verification",
       "isPartOf": {
         "@id": "https://benxuket.com/#website"
       },
       "about": {
         "@id": "https://benxuket.com/#organization"
+      },
+      "description": "Benxu Ket develops open-source tools to check errors in lattice gauge theory. Explore 17 calculations, compare spectral gap bounds and reproduce the results.",
+      "citation": {
+        "@id": "https://doi.org/10.5281/zenodo.25570758",
+        "@type": "SoftwareSourceCode",
+        "name": "Wilson gap verifier",
+        "version": "1.0.0",
+        "codeRepository": "https://github.com/pancyyy83-maker/wilson-gap-verifier"
       }
     }
   ]
-}
-</script>
-<meta property="og:title" content="Benxu Ket · Scientific computing and verification"><meta property="og:type" content="website"><meta property="og:site_name" content="Benxu Ket"><meta property="og:description" content="Explore how Benxu Ket measures uncertainty in lattice simulations. Compare 17 recorded calculations and inspect the numerical methods."><meta property="og:image" content="https://benxuket.com/assets/share.png">
-<meta name="twitter:card" content="summary_large_image"><link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/field.js"></script><script src="assets/data.js" defer></script><script src="assets/site.js" defer></script>
-</head><body class="page-index"><a class="skip" href="#content">Skip to content</a>
-<header><div class="wrap navrow"><a class="wordmark" href="index.html" aria-label="Benxu Ket home"><img src="assets/mark.svg" width="37" height="37" alt=""><span>Benxu Ket</span></a>
-<nav id="nav" aria-label="Main navigation"><a href="#explorer">Data explorer</a><a href="research.html">Research</a><a href="#about">About</a></nav>
-<div class="utilities"><a class="language" id="language" href="index-zh.html" lang="zh-Hans"><svg class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a><a class="contact-trigger btn btn-dark" href="mailto:postmaster@benxuket.com">Get in touch</a>
-<button type="button" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div></header>
-<main id="content"><section class="hero">
-<div class="wrap hero-layout">
-<div class="intro">
-<div class="kicker hero-tag"><svg class="icon i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M1 13h3c3 0 2-9 5-9s3 16 6 16 2.4-9 5-9h3"/></svg>Scientific computing</div>
-<h1>Simulations<br>you can <em>verify.</em></h1><p class="lead">Benxu Ket builds software that helps researchers measure how much accuracy a simulation loses when it leaves out states.</p>
-<div class="actions"><a class="btn btn-primary" href="#explorer">Explore the data</a><a class="btn btn-plain" href="research.html"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>Read the research</a></div>
-</div>
-<figure class="field" aria-label="Illustrative mathematical surface. This graphic does not represent experimental measurements.">
-<div class="field-grid" aria-hidden="true"></div>
-<noscript><img class="nojs-field" src="assets/surface.webp" alt=""></noscript>
-<canvas id="field" tabindex="0" width="1560" height="1170" aria-label="Drag or use the arrow keys to rotate this mathematical illustration. Space pauses the motion."></canvas>
-<div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<figcaption class="field-tools">
-<span class="hint"><svg class="icon i-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M3 10c0-4 12-6 17-1 4 4-2 9-15 7M7 12l-4 4 4 4"/></svg>Drag to rotate</span>
-<div class="toggle"><button type="button" id="mode" aria-pressed="false" title="Point view" aria-label="Point view"><svg class="icon i-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="5" cy="5" r="1.65" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.65" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.65" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.65" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.65" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.65" fill="currentColor" stroke="none"/></svg></button>
-<button type="button" id="motion" title="Pause" aria-label="Pause"><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7.6 4.1c-.75-.43-1.6.02-1.6.97v13.86c0 .95.86 1.4 1.6.97L20 12.9c.8-.5.8-1.3 0-1.8z"/></svg></button>
-<button type="button" id="reset" title="Reset view" aria-label="Reset view"><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M3.5 4v6h6M4 9a8.5 8.5 0 1 1 .7 7"/></svg></button></div>
-</figcaption></figure></div></section><section class="explorer block" id="explorer">
-<div class="wrap">
-<div class="split section-head"><div><div class="kicker">Interactive study</div>
-<h2>Wilson gap explorer</h2></div>
-<p>Compare the gap between two energy levels before and after accounting for the states a calculation omits.</p></div>
-<div class="study">
-<div class="study-bar"><div class="select-row"><label for="cases">Calculation</label><div class="picker"><select id="cases"><option value="rect6_tight">2 × 3   ·   β = 2   ·   1,718 states</option><option value="grid3_stress">3 × 3   ·   β = 2   ·   3,868 states</option><option value="grid3_mid">3 × 3   ·   β = 1   ·   913 states</option><option value="grid3_fail_a">3 × 3   ·   β = 2   ·   273 states</option><option value="grid3_fail_b">3 × 3   ·   β = 2   ·   977 states</option><option value="spatial_zero">1 × 3   ·   β = 2  / 0   ·   27 states</option><option value="strip8">1 × 8   ·   β = 1   ·   868 states</option><option value="grid3_low">3 × 3   ·   β = 1/2   ·   101 states</option><option value="one">1 × 1   ·   β = 2   ·   5 states</option><option value="two">1 × 2   ·   β = 2   ·   43 states</option><option value="strip3">1 × 3   ·   β = 2   ·   101 states</option><option value="strip4">1 × 4   ·   β = 2   ·   550 states</option><option value="strip6">1 × 6   ·   β = 2   ·   1,000 states</option><option value="square">2 × 2   ·   β = 2   ·   156 states</option><option value="square_flip">2 × 2   ·   β = 2   ·   156 states (alternate)</option><option value="square_tight">2 × 2   ·   β = 2   ·   470 states</option><option value="rect6">2 × 3   ·   β = 2   ·   693 states</option></select><svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
-<div class="switches"><button type="button" aria-pressed="true" id="chartmode"><svg class="icon i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M3 4v16h18M6 15l5-6 4 3 5-7"/></svg>Compare</button><button type="button" aria-pressed="false" id="tablemode"><svg class="icon i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11"/></svg>All 17 runs</button></div></div>
-<div id="case-panel" class="case-body" aria-live="polite" aria-atomic="true">
-<div class="latticeview"><div id="lattice"></div>
-<div class="specs"><div><small>Patch</small><strong id="patch">2 × 3</strong></div><div><small>Coupling β</small><strong id="beta">2</strong></div><div><small>Cutoff</small><strong id="cutoff">10⁻⁷</strong></div></div>
-</div>
-<div class="intervals"><div><div class="charthead"><span>Gap interval width</span><small>Log scale</small></div>
-<div id="plot"></div></div>
-<div class="readouts">
-<div><span>Truncated gap</span><b id="trunc">≈ 3.675728</b></div>
-<div><span>Full gap interval</span><b id="full">[3.675239, 3.675730]</b></div></div>
-<div class="explain" id="insight"></div></div></div>
-<div id="all-panel" hidden><div class="scroll-table" tabindex="0" role="region" aria-label="All calculations"><table>
-<thead><tr><th>Patch</th><th>β</th><th>Cutoff</th><th>States</th><th>Finite gap ≈</th><th>Full interval</th><th>Width</th></tr></thead><tbody id="runs"></tbody></table></div></div>
-<noscript><p>To view the calculations offline, open the CSV file below. Interactive comparisons require JavaScript.</p></noscript>
-<div class="study-caption"><span>17 recorded calculations · Open boundaries · SU(2)</span><a class="inline-link" href="assets/intervals.csv" download="Benxu-Ket-Wilson-intervals.csv"><svg class="icon i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M6 2h8l5 5v15H5V2Zm7 0v6h6M8 12h8M8 16h8"/></svg>Download results (CSV)</a></div></div>
-<p class="fine">Each comparison uses the same retained states. The refined calculation uses a second moment to tighten the uniform bound where possible. A narrower interval means less uncertainty in the gap.</p>
-</div></section><section class="wrap feature">
-<div class="feature-art" aria-hidden="true"><svg class="disagreement" viewBox="0 0 550 340" fill="none" aria-hidden="true"><g stroke="#b8d0ff" opacity=".4"><path d="M60 54V286" stroke-dasharray="2 4"/><path d="M86 54V286" stroke-dasharray="2 4"/><path d="M112 54V286" stroke-dasharray="2 4"/><path d="M138 54V286" stroke-dasharray="2 4"/><path d="M164 54V286" stroke-dasharray="2 4"/><path d="M190 54V286" stroke-dasharray="2 4"/><path d="M216 54V286" stroke-dasharray="2 4"/><path d="M242 54V286" stroke-dasharray="2 4"/><path d="M268 54V286" stroke-dasharray="2 4"/><path d="M294 54V286" stroke-dasharray="2 4"/><path d="M320 54V286" stroke-dasharray="2 4"/><path d="M346 54V286" stroke-dasharray="2 4"/><path d="M372 54V286" stroke-dasharray="2 4"/><path d="M398 54V286" stroke-dasharray="2 4"/><path d="M424 54V286" stroke-dasharray="2 4"/><path d="M450 54V286" stroke-dasharray="2 4"/><path d="M476 54V286" stroke-dasharray="2 4"/></g><g stroke="#83a4fa"><path d="M64 155H478M64 245H478"/></g><g stroke="#cae2ff" stroke-width="2"><path d="M136 236v18M405 146v18"/></g><g stroke="white"><path d="M405 78V155M136 177V245" stroke-dasharray="4 5"/></g><g transform="translate(405 155)"><circle r="20" fill="#8dc1ff" opacity=".3"/><circle r="6" fill="#fff"/><text text-anchor="middle" fill="#fff" font-size="21" y="-55">3.67550</text><text y="-32" font-size="15" fill="#dceaff" text-anchor="middle">273 states</text></g><g transform="translate(136 245)"><circle r="20" fill="#8dc1ff" opacity=".3"/><circle r="6" fill="#fff"/><text text-anchor="middle" fill="#fff" font-size="21" y="-55">3.64971</text><text y="-32" font-size="15" fill="#dceaff" text-anchor="middle">977 states</text></g><path d="M146 195H395M394 189v12M147 189v12" stroke="#fff" opacity=".8"/><text fill="#fff" x="270" y="181" font-size="19" text-anchor="middle">Δ &gt; 0.02579</text></svg></div>
-<div class="feature-copy"><div class="kicker">Research note</div>
-<h2>Two precise answers.<br>One disagreement.</h2>
-<p>Two calculations on the same lattice each produce an interval narrower than 4 × 10⁻¹³. The estimates still differ by more than 0.02579. We examine what happens when the simulation leaves out states.</p>
-<a class="btn btn-plain" href="research.html"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>Read the study</a></div></section>
-<section class="about" id="about"><div class="wrap split"><div><div class="kicker">About</div><h2>Benxu Ket</h2></div>
-<div><p>Pan Chenyang founded Benxu Ket to build scientific computing tools. Our first prototype checks the accuracy of simulations in lattice gauge theory.</p>
-<p>We are looking for researchers and software developers who want to test their own approximations against small, reproducible examples.</p>
-<div class="actions"><a class="contact-trigger btn " href="mailto:postmaster@benxuket.com">Get in touch</a><a href="founder.html" class="inline-link">Meet the founder</a></div></div>
-</div></section></main>
-<footer><div class="wrap">
-<div class="foot-main"><div><a class="wordmark" href="index.html" aria-label="Benxu Ket home"><img src="assets/mark.svg" width="37" height="37" alt=""><span>Benxu Ket</span></a><p>Scientific computing and numerical verification</p></div>
-<div class="foot-links"><a href="index.html#explorer">Data explorer</a><a href="research.html">Research note</a><a href="founder.html">Founder</a></div>
-<a class="email" href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a></div>
-<div class="foot-meta"><span>© 2026 Benxu Ket &nbsp; 本序矢量</span><span>Scientific computing</span></div></div></footer>
-<dialog id="contact" aria-labelledby="contact-title">
-<div class="dialog-inner"><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
-<img src="assets/mark.svg" width="43" height="43" alt="">
-<h2 id="contact-title">Get in touch</h2>
-<p>For questions about the software, methods or research collaborations, contact Pan Chenyang at Benxu Ket.</p>
-<div class="emailbox"><a class="email" href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a>
-<button type="button" id="copy" aria-label="Copy email address" title="Copy email address"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5v-.5A1.5 1.5 0 0 0 14.5 3h-10A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
-<p class="feedback" role="status" id="feedback"></p>
-<a class="btn btn-primary" href="mailto:postmaster@benxuket.com"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4.25" width="20" height="15.5" rx="3"/><path d="m3 6 7 5.5q2 1.5 4 0L21 6"/></svg>Write an email</a></div>
-</dialog>
-</body></html>
+}</script>
+<link rel="preload" href="assets/fold.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/edition.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/edition.js" defer></script>
+</head>
+<body class="page-index" id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast"><div class="wide mast-in">
+<a class="brand" href="index.html" aria-label="Benxu Ket home"><img src="assets/mark.svg" alt="" width="35" height="35"><span>Benxu Ket</span></a>
+<nav id="nav" aria-label="Main navigation"><a href="research.html">Research</a>
+<a href="#explorer">Data explorer</a>
+<a href="#about">About</a>
+<a class="only-small" href="founder.html">Founder</a><a class="only-small contact-trigger" href="mailto:postmaster@benxuket.com">Get in touch<svg class="glyph g-out" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></nav>
+<div class="tools">
+<a class="lang" id="language" href="index-zh.html" lang="zh-Hans" hreflang="zh-Hans"><svg class="glyph g-globe" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a>
+<a class="outline contact-trigger" href="mailto:postmaster@benxuket.com">Get in touch<svg class="glyph g-out" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="glyph g-menu" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="glyph g-close" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+</div></div></header>
+<main id="content">
+<section class="hero" id="opening" aria-labelledby="thesis">
+<div class="artwork" aria-hidden="true"><img class="sculpture v0 current" src="assets/fold.webp" alt="" width="1774" height="887" fetchpriority="high"><img class="sculpture v1" data-src="assets/lattice.webp" alt="" width="1774" height="887" decoding="async"><img class="sculpture v2" data-src="assets/gap.webp" alt="" width="1774" height="887" decoding="async"><div class="veil"></div><canvas id="motes"></canvas></div>
+<div class="wide hero-inner">
+ <div class="opening-copy">
+  <div class="kicker">Scientific computing</div>
+  <h1 id="thesis">The limits of<br><em>precision.</em></h1>
+  <p class="lead">Benxu Ket builds open-source tools to measure the uncertainty in lattice simulations.</p>
+  <div class="actions"><a href="research.html" class="action">Explore research<svg class="glyph g-right" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#explorer" class="quiet">View data<svg class="glyph g-down" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></a></div>
+ </div>
+ <div class="hero-foot">
+ <a class="scrollto" href="#study"><svg class="glyph g-down" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span>Scroll to explore</span></a>
+ <div class="gallery" role="group" aria-label="Art studies inspired by lattice physics">
+ <div class="piece" aria-live="polite" aria-atomic="true"><span class="ordinal" id="frame">01</span><i></i><span id="frame-title">Spectral fold</span></div>
+ <div class="arrows"><button id="prev-art" class="circle" type="button" aria-label="Previous artwork" title="Previous artwork" ><svg class="glyph g-left" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button><button id="next-art" class="circle" type="button" aria-label="Next artwork" title="Next artwork" ><svg class="glyph g-right" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+ <button id="motion" class="circle" type="button" aria-label="Pause motion" title="Pause motion" ><svg class="glyph g-pause" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke-width="2.5"/></svg><svg class="glyph g-play" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor" stroke="none"/></svg></button>
+ </div>
+ </div>
+</div></section>
+<section class="feature dark" id="study"><div class="wrap split">
+ <div class="story"><div class="kicker">Featured study</div>
+ <h2>How many digits<br>can we <em>trust?</em></h2>
+ <p>Two estimates on the same 3 × 3 lattice differ in the second decimal digit. Yet each calculation pins down its answer to an interval narrower than 4 × 10⁻¹³. What changed? The number of states we kept.</p>
+ <a href="research.html" class="text-link">Read the research note<svg class="glyph g-right" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><figure class="distance" aria-label="Truncated gap estimates for two sizes of basis">
+    <div class="figure-top caption"><span>SU(2) &nbsp; / &nbsp; 3 × 3 &nbsp; / &nbsp; β = 2</span><span>Truncated gap</span></div>
+    <div class="gauge">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="pin p0" style="--x:88.75918404345984%"><div class="ink"><small>273 states</small><b>3.67550</b></div><i></i></div><div class="pin p1" style="--x:24.27338380502464%"><div class="ink"><small>977 states</small><b>3.64971</b></div><i></i></div>
+      <div class="scale"><span>3.64</span><span>3.65</span><span>3.66</span><span>3.67</span><span>3.68</span></div>
+    </div>
+    <figcaption><span>Difference</span><strong>&gt; 0.02579</strong></figcaption>
+  </figure></div></section>
+<section class="paper laboratory" id="explorer">
+ <div class="wrap">
+ <div class="lab-head"><div><div class="kicker">Interactive data</div><h2>Wilson gap explorer</h2></div>
+ <p>Compare the gap between the two lowest energy levels. See how much uncertainty remains when we include the states omitted from the calculation.</p></div>
+ <div class="bench">
+ <div class="case-bar">
+  <div class="choice"><label for="cases">Calculation</label><div class="picker"><select id="cases"><option value="rect6_tight">2 × 3　·　β = 2　·　1,718 states</option><option value="grid3_fail_a">3 × 3　·　β = 2　·　273 states</option><option value="grid3_fail_b">3 × 3　·　β = 2　·　977 states</option><option value="grid3_stress">3 × 3　·　β = 2　·　3,868 states</option><option value="grid3_mid">3 × 3　·　β = 1　·　913 states</option><option value="grid3_low">3 × 3　·　β = 1/2　·　101 states</option><option value="spatial_zero">1 × 3　·　β = 2 / 0　·　27 states</option><option value="one">1 × 1　·　β = 2　·　5 states</option><option value="two">1 × 2　·　β = 2　·　43 states</option><option value="strip3">1 × 3　·　β = 2　·　101 states</option><option value="strip4">1 × 4　·　β = 2　·　550 states</option><option value="strip6">1 × 6　·　β = 2　·　1,000 states</option><option value="strip8">1 × 8　·　β = 1　·　868 states</option><option value="square">2 × 2　·　β = 2　·　156 states</option><option value="square_flip">2 × 2　·　β = 2　·　156 states (alt.)</option><option value="square_tight">2 × 2　·　β = 2　·　470 states</option><option value="rect6">2 × 3　·　β = 2　·　693 states</option></select><svg class="glyph g-downchev" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+  <div class="views">
+    <button type="button" aria-pressed="true" id="chartmode"><svg class="glyph g-axis" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16m-16-9h16M8 4v8m8 1v8"/></svg>Compare</button>
+    <button type="button" aria-pressed="false" id="tablemode"><svg class="glyph g-grid" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3ZM3 10h18m-18 5h18M10 10v10"/></svg>All 17 runs</button>
+  </div>
+ </div>
+ <div id="case-panel" class="lab-grid">
+  <div class="model">
+   <div class="model-meta caption"><span>Open lattice</span><span id="caseid"></span></div>
+   <div id="lattice" tabindex="0" role="group" aria-label="Rotate the lattice by dragging or pressing the arrow keys. Home resets the view."></div>
+   <div class="model-tools"><span><svg class="glyph g-rotate" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7c8-2 13 2 13 5s-4 5-9 5M5 8c-5 3-3 7 4 9m-3-4 3 4-4 3"/></svg>Drag to rotate</span>
+   <button id="mode" class="circle" type="button" aria-label="Toggle point view" title="Toggle point view" aria-pressed="false"><svg class="glyph g-point" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="19" cy="19" r="1.5"/></g></svg></button><button id="reset" class="circle" type="button" aria-label="Reset view" title="Reset view" ><svg class="glyph g-reset" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 .7 7"/></svg></button></div>
+  </div>
+  <div class="numbers" aria-live="polite">
+    <div class="facts"><div><span>Patch</span><strong id="patch"></strong></div><div><span>Coupling β</span><strong id="beta"></strong></div><div><span>Cutoff</span><strong id="cutoff"></strong></div><div><span>States</span><strong id="states"></strong></div></div>
+    <div class="read"><span>Truncated gap</span><strong id="trunc"></strong></div>
+    <div class="read"><span>Full gap interval</span><strong id="full"></strong></div>
+    <div class="plot-label"><span>Interval width</span><small>Log scale</small></div>
+    <div id="plot"></div><p id="insight"></p>
+    <details id="bounds"><summary>Exact stored endpoints</summary><div id="exact"></div></details>
+  </div>
+ </div>
+ <div id="all-panel" hidden><div tabindex="0" class="scroll-table" role="region" aria-label="All calculations"><table><thead><tr><th scope="col">Patch</th><th scope="col">β</th><th scope="col">Cutoff</th><th scope="col">States</th><th scope="col">Finite gap ≈</th><th scope="col">Full interval</th><th scope="col">Width</th></tr></thead><tbody id="runs"></tbody></table></div></div>
+ <noscript>Download the results below to view all calculations. Interactive controls require JavaScript.</noscript>
+ <div class="lab-bottom"><span>17 calculations · Finite open lattices · SU(2)</span><div><a href="assets/intervals.csv" download class="text-link">Results (CSV)<svg class="glyph g-download" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg></a><a href="research.html#reproduce" class="text-link">Reproduce<svg class="glyph g-right" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+ </div>
+ <p class="fine">Each pair of bounds uses the same retained states. A narrower interval limits the possible error more tightly. Two cases give no positive lower bound.</p>
+ </div></section>
+<section id="about" class="dark about"><div class="wrap">
+ <div class="kicker">About the project</div>
+ <h2>Benxu Ket</h2>
+ <p>Benxu Ket is an independent research project founded by Pan Chenyang. We publish code, test cases and numerical bounds so others can check our calculations, including the ones that remain inconclusive.</p>
+ <div class="actions"><a href="founder.html" class="action">Meet the founder<svg class="glyph g-right" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="quiet contact-trigger" href="mailto:postmaster@benxuket.com">Get in touch<svg class="glyph g-out" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></div>
+ </div></section>
+</main>
+<footer><div class="wide"><div class="footer-top"><a class="brand" href="index.html" aria-label="Benxu Ket home"><img src="assets/mark.svg" alt="" width="35" height="35"><span>Benxu Ket</span></a>
+  <nav aria-label="Footer"><a href="research.html">Research</a>
+<a href="#explorer">Data explorer</a>
+<a href="#about">About</a><a href="founder.html">Founder</a></nav>
+  <a class="circle backtop" href="#top" aria-label="Back to top"><svg class="glyph g-up" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-6 6 6-6 6 6"/></svg></a></div>
+  <div class="footer-base"><span>© 2026 Benxu Ket &nbsp; · &nbsp; 本序矢量</span>
+  <a href="https://github.com/pancyyy83-maker/wilson-gap-verifier">GitHub <svg class="glyph g-out" width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a><a href="https://doi.org/10.5281/zenodo.25570758">Zenodo <svg class="glyph g-out" width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+  <a href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a></div>
+</div></footer>
+<dialog id="contact" aria-labelledby="ct-title">
+<div class="paper notelet"><button type="button" class="circle close" data-dismiss aria-label="Close"><svg class="glyph g-close" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<div class="caption">Benxu Ket</div><h2 id="ct-title">Get in touch</h2>
+<p>For questions about the calculations, software or research collaborations, write to Pan Chenyang.</p>
+<div class="email-line"><a id="email" href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a><button class="copy" type="button" data-copy="email" aria-label="Copy email address" title="Copy email address"><svg class="glyph g-copy" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></svg><svg class="glyph g-check" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+<a class="action" href="mailto:postmaster@benxuket.com">Write an email<svg class="glyph g-out" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a><span class="dialog-status" role="status"></span></div></dialog>
+<div class="toast" role="status"></div></body></html>

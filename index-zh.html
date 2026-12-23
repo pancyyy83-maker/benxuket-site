@@ -1,16 +1,28 @@
-<!DOCTYPE html>
-<html lang="zh-Hans"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>本序矢量 Benxu Ket · 科学计算与数值验证</title><meta name="description" content="探索本序矢量如何量化格点模拟中的不确定性，比较 17 组计算并查看计算方法。">
-<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon.png">
+<!doctype html>
+<html lang="zh-Hans" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>本序矢量 Benxu Ket · 科学计算与数值验证</title>
+<meta name="description" content="本序矢量（Benxu Ket）开发科学计算与数值验证工具。在线探索 17 组 SU(2) 格点规范场算例，比较 Wilson 谱隙的误差界，下载开源复核包。">
+<meta name="theme-color" content="#070c10">
+<link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+<link rel="apple-touch-icon" href="assets/emblem.png">
 <link rel="canonical" href="https://benxuket.com/index-zh.html">
 <link rel="alternate" hreflang="en" href="https://benxuket.com/">
 <link rel="alternate" hreflang="zh-Hans" href="https://benxuket.com/index-zh.html">
 <link rel="alternate" hreflang="x-default" href="https://benxuket.com/">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://benxuket.com/index-zh.html">
-<script type="application/ld+json">
-{
+<meta property="og:site_name" content="本序矢量 Benxu Ket">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="本序矢量 Benxu Ket · 科学计算与数值验证">
+<meta property="og:description" content="本序矢量（Benxu Ket）开发科学计算与数值验证工具。在线探索 17 组 SU(2) 格点规范场算例，比较 Wilson 谱隙的误差界，下载开源复核包。">
+<meta property="og:image" content="https://benxuket.com/assets/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -19,7 +31,7 @@
       "name": "Benxu Ket",
       "alternateName": "本序矢量",
       "url": "https://benxuket.com/",
-      "logo": "https://benxuket.com/assets/icon.png",
+      "logo": "https://benxuket.com/assets/emblem.png",
       "email": "postmaster@benxuket.com",
       "founder": {
         "@type": "Person",
@@ -54,84 +66,123 @@
       },
       "about": {
         "@id": "https://benxuket.com/#organization"
+      },
+      "description": "本序矢量（Benxu Ket）开发科学计算与数值验证工具。在线探索 17 组 SU(2) 格点规范场算例，比较 Wilson 谱隙的误差界，下载开源复核包。",
+      "citation": {
+        "@id": "https://doi.org/10.5281/zenodo.25570758",
+        "@type": "SoftwareSourceCode",
+        "name": "Wilson gap verifier",
+        "version": "1.0.0",
+        "codeRepository": "https://github.com/pancyyy83-maker/wilson-gap-verifier"
       }
     }
   ]
-}
-</script>
-<meta property="og:title" content="本序矢量 Benxu Ket · 科学计算与数值验证"><meta property="og:type" content="website"><meta property="og:site_name" content="Benxu Ket"><meta property="og:description" content="探索本序矢量如何量化格点模拟中的不确定性，比较 17 组计算并查看计算方法。"><meta property="og:image" content="https://benxuket.com/assets/share.png">
-<meta name="twitter:card" content="summary_large_image"><link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/field.js"></script><script src="assets/data.js" defer></script><script src="assets/site.js" defer></script>
-</head><body class="page-index"><a class="skip" href="#content">跳到正文</a>
-<header><div class="wrap navrow"><a class="wordmark" href="index-zh.html" aria-label="本序矢量首页"><img src="assets/mark.svg" width="37" height="37" alt=""><span>Benxu Ket</span></a>
-<nav id="nav" aria-label="主导航"><a href="#explorer">数据探索</a><a href="research-zh.html">研究笔记</a><a href="#about">关于我们</a></nav>
-<div class="utilities"><a class="language" id="language" href="index.html" lang="en"><svg class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a><a class="contact-trigger btn btn-dark" href="mailto:postmaster@benxuket.com">联系我们</a>
-<button type="button" id="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div></header>
-<main id="content"><section class="hero">
-<div class="wrap hero-layout">
-<div class="intro">
-<div class="kicker hero-tag"><svg class="icon i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M1 13h3c3 0 2-9 5-9s3 16 6 16 2.4-9 5-9h3"/></svg>科学计算</div>
-<h1>为科学模拟<br>量化<em>误差边界。</em></h1><p class="lead">本序矢量开发科学计算软件，帮助研究者量化模拟中舍弃部分状态带来的误差。</p>
-<div class="actions"><a class="btn btn-primary" href="#explorer">探索算例</a><a class="btn btn-plain" href="research-zh.html"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>阅读研究笔记</a></div>
-</div>
-<figure class="field" aria-label="交互数学曲面示意图，不代表实验测量结果。">
-<div class="field-grid" aria-hidden="true"></div>
-<noscript><img class="nojs-field" src="assets/surface.webp" alt=""></noscript>
-<canvas id="field" tabindex="0" width="1560" height="1170" aria-label="拖动或按方向键旋转数学曲面示意图，空格键暂停动画。"></canvas>
-<div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<figcaption class="field-tools">
-<span class="hint"><svg class="icon i-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M3 10c0-4 12-6 17-1 4 4-2 9-15 7M7 12l-4 4 4 4"/></svg>拖动旋转</span>
-<div class="toggle"><button type="button" id="mode" aria-pressed="false" title="点阵模式" aria-label="点阵模式"><svg class="icon i-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="5" cy="5" r="1.65" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.65" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.65" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.65" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.65" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.65" fill="currentColor" stroke="none"/></svg></button>
-<button type="button" id="motion" title="暂停" aria-label="暂停"><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7.6 4.1c-.75-.43-1.6.02-1.6.97v13.86c0 .95.86 1.4 1.6.97L20 12.9c.8-.5.8-1.3 0-1.8z"/></svg></button>
-<button type="button" id="reset" title="重置视角" aria-label="重置视角"><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M3.5 4v6h6M4 9a8.5 8.5 0 1 1 .7 7"/></svg></button></div>
-</figcaption></figure></div></section><section class="explorer block" id="explorer">
-<div class="wrap">
-<div class="split section-head"><div><div class="kicker">交互研究</div>
-<h2>Wilson 谱隙探索器</h2></div>
-<p>选择已完成的计算，比较截断模型中的能级差与计入遗漏状态后得到的谱隙区间。</p></div>
-<div class="study">
-<div class="study-bar"><div class="select-row"><label for="cases">算例</label><div class="picker"><select id="cases"><option value="rect6_tight">2 × 3   ·   β = 2   ·   1,718 个状态</option><option value="grid3_stress">3 × 3   ·   β = 2   ·   3,868 个状态</option><option value="grid3_mid">3 × 3   ·   β = 1   ·   913 个状态</option><option value="grid3_fail_a">3 × 3   ·   β = 2   ·   273 个状态</option><option value="grid3_fail_b">3 × 3   ·   β = 2   ·   977 个状态</option><option value="spatial_zero">1 × 3   ·   β = 2  / 0   ·   27 个状态</option><option value="strip8">1 × 8   ·   β = 1   ·   868 个状态</option><option value="grid3_low">3 × 3   ·   β = 1/2   ·   101 个状态</option><option value="one">1 × 1   ·   β = 2   ·   5 个状态</option><option value="two">1 × 2   ·   β = 2   ·   43 个状态</option><option value="strip3">1 × 3   ·   β = 2   ·   101 个状态</option><option value="strip4">1 × 4   ·   β = 2   ·   550 个状态</option><option value="strip6">1 × 6   ·   β = 2   ·   1,000 个状态</option><option value="square">2 × 2   ·   β = 2   ·   156 个状态</option><option value="square_flip">2 × 2   ·   β = 2   ·   156 个状态（另一基）</option><option value="square_tight">2 × 2   ·   β = 2   ·   470 个状态</option><option value="rect6">2 × 3   ·   β = 2   ·   693 个状态</option></select><svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
-<div class="switches"><button type="button" aria-pressed="true" id="chartmode"><svg class="icon i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M3 4v16h18M6 15l5-6 4 3 5-7"/></svg>对照</button><button type="button" aria-pressed="false" id="tablemode"><svg class="icon i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11"/></svg>全部 17 组</button></div></div>
-<div id="case-panel" class="case-body" aria-live="polite" aria-atomic="true">
-<div class="latticeview"><div id="lattice"></div>
-<div class="specs"><div><small>格点尺寸</small><strong id="patch">2 × 3</strong></div><div><small>耦合参数 β</small><strong id="beta">2</strong></div><div><small>截断门槛</small><strong id="cutoff">10⁻⁷</strong></div></div>
-</div>
-<div class="intervals"><div><div class="charthead"><span>谱隙区间宽度</span><small>对数刻度</small></div>
-<div id="plot"></div></div>
-<div class="readouts">
-<div><span>截断谱隙</span><b id="trunc">≈ 3.675728</b></div>
-<div><span>完整谱隙区间</span><b id="full">[3.675239, 3.675730]</b></div></div>
-<div class="explain" id="insight"></div></div></div>
-<div id="all-panel" hidden><div class="scroll-table" tabindex="0" role="region" aria-label="全部算例"><table>
-<thead><tr><th>尺寸</th><th>β</th><th>截断值</th><th>状态数</th><th>截断谱隙约值</th><th>完整谱隙区间</th><th>区间宽度</th></tr></thead><tbody id="runs"></tbody></table></div></div>
-<noscript><p>如需离线查看，请打开下方 CSV 文件。交互对照需要启用 JavaScript。</p></noscript>
-<div class="study-caption"><span>17 组计算记录 · 开放边界 · SU(2)</span><a class="inline-link" href="assets/intervals.csv" download="Benxu-Ket-Wilson-intervals.csv"><svg class="icon i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M6 2h8l5 5v15H5V2Zm7 0v6h6M8 12h8M8 16h8"/></svg>下载结果（CSV）</a></div></div>
-<p class="fine">各组对照使用相同的保留状态。改进方法利用二阶矩，在条件允许时缩小全局范数给出的区间。区间越窄，谱隙的不确定性越小。</p>
-</div></section><section class="wrap feature">
-<div class="feature-art" aria-hidden="true"><svg class="disagreement" viewBox="0 0 550 340" fill="none" aria-hidden="true"><g stroke="#b8d0ff" opacity=".4"><path d="M60 54V286" stroke-dasharray="2 4"/><path d="M86 54V286" stroke-dasharray="2 4"/><path d="M112 54V286" stroke-dasharray="2 4"/><path d="M138 54V286" stroke-dasharray="2 4"/><path d="M164 54V286" stroke-dasharray="2 4"/><path d="M190 54V286" stroke-dasharray="2 4"/><path d="M216 54V286" stroke-dasharray="2 4"/><path d="M242 54V286" stroke-dasharray="2 4"/><path d="M268 54V286" stroke-dasharray="2 4"/><path d="M294 54V286" stroke-dasharray="2 4"/><path d="M320 54V286" stroke-dasharray="2 4"/><path d="M346 54V286" stroke-dasharray="2 4"/><path d="M372 54V286" stroke-dasharray="2 4"/><path d="M398 54V286" stroke-dasharray="2 4"/><path d="M424 54V286" stroke-dasharray="2 4"/><path d="M450 54V286" stroke-dasharray="2 4"/><path d="M476 54V286" stroke-dasharray="2 4"/></g><g stroke="#83a4fa"><path d="M64 155H478M64 245H478"/></g><g stroke="#cae2ff" stroke-width="2"><path d="M136 236v18M405 146v18"/></g><g stroke="white"><path d="M405 78V155M136 177V245" stroke-dasharray="4 5"/></g><g transform="translate(405 155)"><circle r="20" fill="#8dc1ff" opacity=".3"/><circle r="6" fill="#fff"/><text text-anchor="middle" fill="#fff" font-size="21" y="-55">3.67550</text><text y="-32" font-size="15" fill="#dceaff" text-anchor="middle">273 个状态</text></g><g transform="translate(136 245)"><circle r="20" fill="#8dc1ff" opacity=".3"/><circle r="6" fill="#fff"/><text text-anchor="middle" fill="#fff" font-size="21" y="-55">3.64971</text><text y="-32" font-size="15" fill="#dceaff" text-anchor="middle">977 个状态</text></g><path d="M146 195H395M394 189v12M147 189v12" stroke="#fff" opacity=".8"/><text fill="#fff" x="270" y="181" font-size="19" text-anchor="middle">Δ &gt; 0.02579</text></svg></div>
-<div class="feature-copy"><div class="kicker">研究笔记</div>
-<h2>两个精确的结果，<br>为什么有偏差？</h2>
-<p>同一张格网上，两次截断计算各自的区间宽度都小于 4×10⁻¹³，结果却相差超过 0.02579。我们追踪了被舍弃的状态如何影响精度。</p>
-<a class="btn btn-plain" href="research-zh.html"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>阅读研究笔记</a></div></section>
-<section class="about" id="about"><div class="wrap split"><div><div class="kicker">关于我们</div><h2>本序矢量</h2></div>
-<div><p>本序矢量（Benxu Ket）由 Pan Chenyang 创立，专注于科学计算软件。首个原型用于核验格点规范理论模拟的精度。</p>
-<p>我们希望与研究人员和软件开发者合作，用小规模、可复算的算例检验近似算法。</p>
-<div class="actions"><a class="contact-trigger btn " href="mailto:postmaster@benxuket.com">联系我们</a><a href="founder-zh.html" class="inline-link">创始人简介</a></div></div>
-</div></section></main>
-<footer><div class="wrap">
-<div class="foot-main"><div><a class="wordmark" href="index-zh.html" aria-label="本序矢量首页"><img src="assets/mark.svg" width="37" height="37" alt=""><span>Benxu Ket</span></a><p>科学计算与数值验证</p></div>
-<div class="foot-links"><a href="index-zh.html#explorer">数据探索</a><a href="research-zh.html">研究笔记</a><a href="founder-zh.html">创始人</a></div>
-<a class="email" href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a></div>
-<div class="foot-meta"><span>© 2026 Benxu Ket &nbsp; 本序矢量</span><span>科学计算</span></div></div></footer>
-<dialog id="contact" aria-labelledby="contact-title">
-<div class="dialog-inner"><button type="button" class="close" data-close aria-label="关闭"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
-<img src="assets/mark.svg" width="43" height="43" alt="">
-<h2 id="contact-title">联系我们</h2>
-<p>如需了解软件、验证方法或洽谈研究合作，请联系本序矢量创始人 Pan Chenyang。</p>
-<div class="emailbox"><a class="email" href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a>
-<button type="button" id="copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5v-.5A1.5 1.5 0 0 0 14.5 3h-10A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
-<p class="feedback" role="status" id="feedback"></p>
-<a class="btn btn-primary" href="mailto:postmaster@benxuket.com"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4.25" width="20" height="15.5" rx="3"/><path d="m3 6 7 5.5q2 1.5 4 0L21 6"/></svg>写邮件</a></div>
-</dialog>
-</body></html>
+}</script>
+<link rel="preload" href="assets/fold.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/edition.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/edition.js" defer></script>
+</head>
+<body class="page-index" id="top">
+<a class="skip" href="#content">跳到正文</a>
+<header class="mast"><div class="wide mast-in">
+<a class="brand" href="index-zh.html" aria-label="本序矢量首页"><img src="assets/mark.svg" alt="" width="35" height="35"><span>本序矢量</span></a>
+<nav id="nav" aria-label="主导航"><a href="research-zh.html">研究笔记</a>
+<a href="#explorer">数据探索</a>
+<a href="#about">关于我们</a>
+<a class="only-small" href="founder-zh.html">创始人</a><a class="only-small contact-trigger" href="mailto:postmaster@benxuket.com">联系我<svg class="glyph g-out" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></nav>
+<div class="tools">
+<a class="lang" id="language" href="index.html" lang="en" hreflang="en"><svg class="glyph g-globe" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>EN</a>
+<a class="outline contact-trigger" href="mailto:postmaster@benxuket.com">联系我<svg class="glyph g-out" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="菜单"><svg class="glyph g-menu" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg class="glyph g-close" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+</div></div></header>
+<main id="content">
+<section class="hero" id="opening" aria-labelledby="thesis">
+<div class="artwork" aria-hidden="true"><img class="sculpture v0 current" src="assets/fold.webp" alt="" width="1774" height="887" fetchpriority="high"><img class="sculpture v1" data-src="assets/lattice.webp" alt="" width="1774" height="887" decoding="async"><img class="sculpture v2" data-src="assets/gap.webp" alt="" width="1774" height="887" decoding="async"><div class="veil"></div><canvas id="motes"></canvas></div>
+<div class="wide hero-inner">
+ <div class="opening-copy">
+  <div class="kicker">科学计算与数值验证</div>
+  <h1 id="thesis">精度的<em>边界</em></h1>
+  <p class="lead">本序矢量开发开源工具，帮助研究者判断格点模拟的结果能精确到哪一位。</p>
+  <div class="actions"><a href="research-zh.html" class="action">探索研究<svg class="glyph g-right" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#explorer" class="quiet">查看数据<svg class="glyph g-down" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></a></div>
+ </div>
+ <div class="hero-foot">
+ <a class="scrollto" href="#study"><svg class="glyph g-down" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span>向下探索</span></a>
+ <div class="gallery" role="group" aria-label="格点物理艺术意象">
+ <div class="piece" aria-live="polite" aria-atomic="true"><span class="ordinal" id="frame">01</span><i></i><span id="frame-title">谱线折叠</span></div>
+ <div class="arrows"><button id="prev-art" class="circle" type="button" aria-label="上一幅意象" title="上一幅意象" ><svg class="glyph g-left" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button><button id="next-art" class="circle" type="button" aria-label="下一幅意象" title="下一幅意象" ><svg class="glyph g-right" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+ <button id="motion" class="circle" type="button" aria-label="暂停动态效果" title="暂停动态效果" ><svg class="glyph g-pause" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke-width="2.5"/></svg><svg class="glyph g-play" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor" stroke="none"/></svg></button>
+ </div>
+ </div>
+</div></section>
+<section class="feature dark" id="study"><div class="wrap split">
+ <div class="story"><div class="kicker">研究焦点</div>
+ <h2>小数点后，<br>几位可信？</h2>
+ <p>在同一块 3 × 3 格点上，两次计算给出的数值区间都比 4 × 10⁻¹³ 还窄，结果却从小数点后第二位就开始不同。我们只改变了保留的状态数。</p>
+ <a href="research-zh.html" class="text-link">阅读研究笔记<svg class="glyph g-right" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><figure class="distance" aria-label="两种基底大小下的截断谱隙估计">
+    <div class="figure-top caption"><span>SU(2) &nbsp; / &nbsp; 3 × 3 &nbsp; / &nbsp; β = 2</span><span>截断谱隙</span></div>
+    <div class="gauge">
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="pin p0" style="--x:88.75918404345984%"><div class="ink"><small>273 个状态</small><b>3.67550</b></div><i></i></div><div class="pin p1" style="--x:24.27338380502464%"><div class="ink"><small>977 个状态</small><b>3.64971</b></div><i></i></div>
+      <div class="scale"><span>3.64</span><span>3.65</span><span>3.66</span><span>3.67</span><span>3.68</span></div>
+    </div>
+    <figcaption><span>两次结果相差</span><strong>&gt; 0.02579</strong></figcaption>
+  </figure></div></section>
+<section class="paper laboratory" id="explorer">
+ <div class="wrap">
+ <div class="lab-head"><div><div class="kicker">交互数据</div><h2>Wilson 谱隙探索</h2></div>
+ <p>谱隙是最低两个能级的差。选一组计算，看看把遗漏状态的影响算进去后，谱隙还能确定到什么程度。</p></div>
+ <div class="bench">
+ <div class="case-bar">
+  <div class="choice"><label for="cases">算例</label><div class="picker"><select id="cases"><option value="rect6_tight">2 × 3　·　β = 2　·　1,718 个状态</option><option value="grid3_fail_a">3 × 3　·　β = 2　·　273 个状态</option><option value="grid3_fail_b">3 × 3　·　β = 2　·　977 个状态</option><option value="grid3_stress">3 × 3　·　β = 2　·　3,868 个状态</option><option value="grid3_mid">3 × 3　·　β = 1　·　913 个状态</option><option value="grid3_low">3 × 3　·　β = 1/2　·　101 个状态</option><option value="spatial_zero">1 × 3　·　β = 2 / 0　·　27 个状态</option><option value="one">1 × 1　·　β = 2　·　5 个状态</option><option value="two">1 × 2　·　β = 2　·　43 个状态</option><option value="strip3">1 × 3　·　β = 2　·　101 个状态</option><option value="strip4">1 × 4　·　β = 2　·　550 个状态</option><option value="strip6">1 × 6　·　β = 2　·　1,000 个状态</option><option value="strip8">1 × 8　·　β = 1　·　868 个状态</option><option value="square">2 × 2　·　β = 2　·　156 个状态</option><option value="square_flip">2 × 2　·　β = 2　·　156 个状态（另一基）</option><option value="square_tight">2 × 2　·　β = 2　·　470 个状态</option><option value="rect6">2 × 3　·　β = 2　·　693 个状态</option></select><svg class="glyph g-downchev" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+  <div class="views">
+    <button type="button" aria-pressed="true" id="chartmode"><svg class="glyph g-axis" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16m-16-9h16M8 4v8m8 1v8"/></svg>比较</button>
+    <button type="button" aria-pressed="false" id="tablemode"><svg class="glyph g-grid" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3ZM3 10h18m-18 5h18M10 10v10"/></svg>全部 17 组</button>
+  </div>
+ </div>
+ <div id="case-panel" class="lab-grid">
+  <div class="model">
+   <div class="model-meta caption"><span>开放格点</span><span id="caseid"></span></div>
+   <div id="lattice" tabindex="0" role="group" aria-label="拖动或按方向键旋转格点，按 Home 键复位。"></div>
+   <div class="model-tools"><span><svg class="glyph g-rotate" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7c8-2 13 2 13 5s-4 5-9 5M5 8c-5 3-3 7 4 9m-3-4 3 4-4 3"/></svg>拖动旋转</span>
+   <button id="mode" class="circle" type="button" aria-label="切换点阵显示" title="切换点阵显示" aria-pressed="false"><svg class="glyph g-point" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="19" cy="19" r="1.5"/></g></svg></button><button id="reset" class="circle" type="button" aria-label="恢复视角" title="恢复视角" ><svg class="glyph g-reset" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 .7 7"/></svg></button></div>
+  </div>
+  <div class="numbers" aria-live="polite">
+    <div class="facts"><div><span>格点</span><strong id="patch"></strong></div><div><span>耦合 β</span><strong id="beta"></strong></div><div><span>截断门槛</span><strong id="cutoff"></strong></div><div><span>状态数</span><strong id="states"></strong></div></div>
+    <div class="read"><span>截断谱隙</span><strong id="trunc"></strong></div>
+    <div class="read"><span>完整谱隙区间</span><strong id="full"></strong></div>
+    <div class="plot-label"><span>区间宽度</span><small>对数刻度</small></div>
+    <div id="plot"></div><p id="insight"></p>
+    <details id="bounds"><summary>查看原始区间端点</summary><div id="exact"></div></details>
+  </div>
+ </div>
+ <div id="all-panel" hidden><div tabindex="0" class="scroll-table" role="region" aria-label="全部计算"><table><thead><tr><th scope="col">格点</th><th scope="col">β</th><th scope="col">门槛</th><th scope="col">状态数</th><th scope="col">截断谱隙 ≈</th><th scope="col">完整区间</th><th scope="col">宽度</th></tr></thead><tbody id="runs"></tbody></table></div></div>
+ <noscript>请下载下方结果查看所有计算，交互功能需要 JavaScript。</noscript>
+ <div class="lab-bottom"><span>17 组计算 · 有限开放格点 · SU(2)</span><div><a href="assets/intervals.csv" download class="text-link">结果表（CSV）<svg class="glyph g-download" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg></a><a href="research-zh.html#reproduce" class="text-link">复算方法<svg class="glyph g-right" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+ </div>
+ <p class="fine">两种估计使用同一批保留状态。区间越窄，谱隙的可能范围越小。有两组算例未能给出正下界。</p>
+ </div></section>
+<section id="about" class="dark about"><div class="wrap">
+ <div class="kicker">关于本序矢量</div>
+ <h2>本序矢量</h2>
+ <p>本序矢量（Benxu Ket）是 Pan Chenyang 发起的独立研究项目。我们公开核验代码、数值区间和算例，保留每一次尚无定论的结果，方便他人复查。</p>
+ <div class="actions"><a href="founder-zh.html" class="action">认识创始人<svg class="glyph g-right" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="quiet contact-trigger" href="mailto:postmaster@benxuket.com">联系我<svg class="glyph g-out" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a></div>
+ </div></section>
+</main>
+<footer><div class="wide"><div class="footer-top"><a class="brand" href="index-zh.html" aria-label="本序矢量首页"><img src="assets/mark.svg" alt="" width="35" height="35"><span>本序矢量</span></a>
+  <nav aria-label="页脚导航"><a href="research-zh.html">研究笔记</a>
+<a href="#explorer">数据探索</a>
+<a href="#about">关于我们</a><a href="founder-zh.html">创始人</a></nav>
+  <a class="circle backtop" href="#top" aria-label="回到顶部"><svg class="glyph g-up" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-6 6 6-6 6 6"/></svg></a></div>
+  <div class="footer-base"><span>© 2026 Benxu Ket &nbsp; · &nbsp; 本序矢量</span>
+  <a href="https://github.com/pancyyy83-maker/wilson-gap-verifier">GitHub <svg class="glyph g-out" width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a><a href="https://doi.org/10.5281/zenodo.25570758">Zenodo <svg class="glyph g-out" width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+  <a href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a></div>
+</div></footer>
+<dialog id="contact" aria-labelledby="ct-title">
+<div class="paper notelet"><button type="button" class="circle close" data-dismiss aria-label="关闭"><svg class="glyph g-close" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<div class="caption">Benxu Ket</div><h2 id="ct-title">联系本序矢量</h2>
+<p>有关计算方法、开源软件或研究合作，欢迎直接联系 Pan Chenyang。</p>
+<div class="email-line"><a id="email" href="mailto:postmaster@benxuket.com">postmaster@benxuket.com</a><button class="copy" type="button" data-copy="email" aria-label="复制邮箱地址" title="复制邮箱地址"><svg class="glyph g-copy" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></svg><svg class="glyph g-check" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+<a class="action" href="mailto:postmaster@benxuket.com">撰写邮件<svg class="glyph g-out" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a><span class="dialog-status" role="status"></span></div></dialog>
+<div class="toast" role="status"></div></body></html>
