@@ -61,6 +61,10 @@
 <h2>尚待解决的问题</h2>
 <p>下一步目标是在上述 3×3 方格上，将完整谱隙区间宽度控制在 0.001 以内，且求解和核验两个阶段的峰值内存各不超过 8 GiB。我们正在探索按局部电通量分组的误差界和无矩阵求解器能否达到目标。</p>
 <p>我们复算了 17 个开发算例，并运行了 13 项自动测试。15 组给出正谱隙区间，其中两组宽于目标，另有两组未得到有效正下界。各算例并非独立样本，推导仍需独立审查。结果仅适用于有限方格，不能据此证明连续杨–米尔斯质量间隙。</p>
+<h2 id="reproduce">复核这 17 组计算</h2>
+<p>下载并解压后，在包含 README.md 的目录运行 <code>python -I -B verify.py --quick</code>，可先核对 4 个小算例。去掉 <code>--quick</code> 即可重算全部 17 组。需要 Python 3.11 或更高版本，只用标准库。</p>
+<p><a class="inline-link" href="assets/Wilson-Gap-Verifier-v1.0.0.zip" download>下载 Wilson 谱隙复核包 v1.0.0（ZIP）</a></p>
+<p>代码及测试采用 <a href="https://opensource.org/license/mit">MIT 许可</a>，数据和文档采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。包内附有引用信息和校验清单。</p>
 <div class="actions"><a class="btn btn-primary" href="index-zh.html#explorer">探索算例</a><a class="contact-trigger btn btn-plain" href="mailto:postmaster@benxuket.com">咨询研究方法</a></div>
 <div class="further"><h3>延伸阅读</h3><p>关于 Wilson 传递矩阵，参见 <a href="https://doi.org/10.1007/BF01614090">Lüscher (1977)</a>。量子模拟中关于截断误差控制的研究，参见 <a href="https://arxiv.org/abs/2110.06942">Tong et al. (2022)</a>。</p></div></article></main>
 <footer><div class="wrap">

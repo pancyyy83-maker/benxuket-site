@@ -61,6 +61,10 @@
 <h2>What remains open</h2>
 <p>The next test is a full gap interval of width at most 0.001 on this 3 × 3 patch, with each of the search and verification stages using at most 8 GiB. We are investigating whether tighter bounds grouped by local electric flux and a matrix-free solver can reach that target.</p>
 <p>We replayed 17 development cases and ran 13 automated tests. Fifteen cases returned a positive interval, including two wider than the target. Two were inconclusive. These are related test cases, and the mathematical derivation still needs independent review. The results apply to finite grids only and do not establish a continuum Yang–Mills mass gap.</p>
+<h2 id="reproduce">Reproduce the 17 calculations</h2>
+<p>Extract the archive and run <code>python -I -B verify.py --quick</code> from the directory containing README.md to check four small cases. Omit <code>--quick</code> to check all 17. The verifier uses only the Python 3.11 or later standard library.</p>
+<p><a class="inline-link" href="assets/Wilson-Gap-Verifier-v1.0.0.zip" download>Download Wilson gap verifier v1.0.0 (ZIP)</a></p>
+<p>Code and tests use the <a href="https://opensource.org/license/mit">MIT License</a>. Data and documentation use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The archive includes citation metadata and a checksum manifest.</p>
 <div class="actions"><a class="btn btn-primary" href="index.html#explorer">Explore the data</a><a class="contact-trigger btn btn-plain" href="mailto:postmaster@benxuket.com">Ask about the method</a></div>
 <div class="further"><h3>Related work</h3><p>For background on Wilson transfer matrices, see <a href="https://doi.org/10.1007/BF01614090">Lüscher (1977)</a>. For truncation guarantees in quantum simulation, see <a href="https://arxiv.org/abs/2110.06942">Tong et al. (2022)</a>.</p></div></article></main>
 <footer><div class="wrap">
