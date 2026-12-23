@@ -24,6 +24,15 @@
       },
       "publisher": {
         "@id": "https://benxuket.com/#organization"
+      },
+      "citation": {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://doi.org/10.5281/zenodo.25570758",
+        "name": "Wilson gap verifier",
+        "version": "1.0.0",
+        "author": { "@type": "Person", "givenName": "Chenyang", "familyName": "Pan" },
+        "codeRepository": "https://github.com/pancyyy83-maker/wilson-gap-verifier",
+        "programmingLanguage": "Python"
       }
     }
   ]
@@ -63,7 +72,8 @@
 <p>我们复算了 17 个开发算例，并运行了 13 项自动测试。15 组给出正谱隙区间，其中两组宽于目标，另有两组未得到有效正下界。各算例并非独立样本，推导仍需独立审查。结果仅适用于有限方格，不能据此证明连续杨–米尔斯质量间隙。</p>
 <h2 id="reproduce">复核这 17 组计算</h2>
 <p>下载并解压后，在包含 README.md 的目录运行 <code>python -I -B verify.py --quick</code>，可先核对 4 个小算例。去掉 <code>--quick</code> 即可重算全部 17 组。需要 Python 3.11 或更高版本，只用标准库。</p>
-<p>在 GitHub 上查看<a href="https://github.com/pancyyy83-maker/wilson-gap-verifier">复核代码与测试</a>，或引用<a href="https://github.com/pancyyy83-maker/wilson-gap-verifier/releases/tag/v1.0.0">固定版本 v1.0.0</a>。</p>
+<p>在 GitHub 上查看<a href="https://github.com/pancyyy83-maker/wilson-gap-verifier">复核代码与测试</a>或<a href="https://github.com/pancyyy83-maker/wilson-gap-verifier/releases/tag/v1.0.0">版本说明</a>。引用这 17 组计算时，请使用归档版本的 DOI。</p>
+<p lang="en">Pan, C. (2026). <cite>Wilson gap verifier</cite> (Version 1.0.0) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25570758">10.5281/zenodo.25570758</a></p>
 <p><a class="inline-link" href="assets/Wilson-Gap-Verifier-v1.0.0.zip" download>下载 Wilson 谱隙复核包 v1.0.0（ZIP）</a></p>
 <p>代码及测试采用 <a href="https://opensource.org/license/mit">MIT 许可</a>，数据和文档采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。包内附有引用信息和校验清单。</p>
 <div class="actions"><a class="btn btn-primary" href="index-zh.html#explorer">探索算例</a><a class="contact-trigger btn btn-plain" href="mailto:postmaster@benxuket.com">咨询研究方法</a></div>
